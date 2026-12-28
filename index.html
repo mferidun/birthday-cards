@@ -206,7 +206,6 @@
 
   const luckyWords = {
     name: ['Waffles McGee', 'Captain Noodle', 'Lady Sprinkles', 'Sir Fizzington', 'Professor Wobble', 'Baron von Pickle'],
-    age: [7, 13, 21, 42, 64, 99, 100, 177],
     hobby: ['professional napping', 'competitive snacking', 'cloud watching', 'interpretive dance', 'collecting spoons', 'ghost hunting'],
     adjective: ['sparkly', 'wobbly', 'disco', 'pickled', 'fizzy', 'rhinestone', 'chaotic', 'buttery'],
     pluralNoun: ['unicorns', 'pickles', 'rubber ducks', 'spaghetti', 'bananas', 'goats', 'waffles', 'disco balls'],
@@ -214,7 +213,7 @@
 
   document.getElementById('luckyButton').addEventListener('click', () => {
     document.getElementById('name').value = pick(luckyWords.name);
-    document.getElementById('age').value = pick(luckyWords.age);
+    document.getElementById('age').value = Math.floor(Math.random() * 120) + 1;
     document.getElementById('hobby').value = pick(luckyWords.hobby);
     document.getElementById('adjective').value = pick(luckyWords.adjective);
     document.getElementById('pluralNoun').value = pick(luckyWords.pluralNoun);
