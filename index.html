@@ -303,13 +303,13 @@
       <div class="card-front">${pick(signs)} Happy Birthday, ${name}! ${pick(signs)}</div>
       <div class="card-inner">
         <span class="age-badge">${age} years young!</span>
-        <div class="to">To: ${name}, age ${age}, champion of ${hobby}</div>
+        <div class="to">To: ${name}, age ${age}, ${adjective} champion of ${hobby}, lover of ${pluralNoun}</div>
         <p class="message">${message}</p>
         <div class="from">— with love, the Birthday Card-o-Matic 🤖💜</div>
         <button type="button" class="copy-btn">📋 Copy Card</button>
       </div>`;
     card.querySelector('.copy-btn').addEventListener('click', () => {
-      const text = `Happy Birthday, ${name}!\n\nTo: ${name}, age ${age}, champion of ${hobby} (${age} years young!)\n\n${message}\n\n— with love, the Birthday Card-o-Matic 🤖💜`;
+      const text = `Happy Birthday, ${name}!\n\nTo: ${name}, age ${age}, ${adjective} champion of ${hobby}, lover of ${pluralNoun} (${age} years young!)\n\n${message}\n\n— with love, the Birthday Card-o-Matic 🤖💜`;
       copyText(text, card.querySelector('.copy-btn'));
     });
     document.getElementById('cards').prepend(card);
