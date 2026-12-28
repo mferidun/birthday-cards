@@ -76,6 +76,12 @@
   }
   button:hover { transform: translateY(-2px); }
   button:active { transform: translateY(2px); box-shadow: 0 2px 0 #5a189a; }
+  button.secondary {
+    margin-top: 10px;
+    background: linear-gradient(90deg, var(--teal), #118ab2);
+    box-shadow: 0 4px 0 #073b4c;
+  }
+  button.secondary:active { box-shadow: 0 2px 0 #073b4c; }
   .cards-area { flex: 1.2; min-width: 320px; }
   .cards-area > h2 { color: #fff; text-shadow: 2px 2px 0 var(--purple); }
   .card {
@@ -149,6 +155,7 @@
       <input id="pluralNoun" type="text" placeholder="e.g. unicorns" required>
 
       <button type="submit">🎁 Generate My Card</button>
+      <button type="button" id="luckyButton" class="secondary">🎲 I'm Feeling Lucky</button>
     </form>
   </div>
 
@@ -196,6 +203,22 @@
     if (roll < 0.8) return pick(madlibJokes)(name, age, hobby, adjective, pluralNoun);
     return pick(general)(name, age, hobby, adjective, pluralNoun);
   }
+
+  const luckyWords = {
+    name: ['Waffles McGee', 'Captain Noodle', 'Lady Sprinkles', 'Sir Fizzington', 'Professor Wobble', 'Baron von Pickle'],
+    age: [7, 13, 21, 42, 64, 99, 100, 177],
+    hobby: ['professional napping', 'competitive snacking', 'cloud watching', 'interpretive dance', 'collecting spoons', 'ghost hunting'],
+    adjective: ['sparkly', 'wobbly', 'disco', 'pickled', 'fizzy', 'rhinestone', 'chaotic', 'buttery'],
+    pluralNoun: ['unicorns', 'pickles', 'rubber ducks', 'spaghetti', 'bananas', 'goats', 'waffles', 'disco balls'],
+  };
+
+  document.getElementById('luckyButton').addEventListener('click', () => {
+    document.getElementById('name').value = pick(luckyWords.name);
+    document.getElementById('age').value = pick(luckyWords.age);
+    document.getElementById('hobby').value = pick(luckyWords.hobby);
+    document.getElementById('adjective').value = pick(luckyWords.adjective);
+    document.getElementById('pluralNoun').value = pick(luckyWords.pluralNoun);
+  });
 
   document.getElementById('cardForm').addEventListener('submit', e => {
     e.preventDefault();
