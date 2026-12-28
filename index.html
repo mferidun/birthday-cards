@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Birthday Card-o-Matic 🎉</title>
+<style>
+  :root {
+    --pink: #ff5d8f;
+    --purple: #7b2cbf;
+    --yellow: #ffd166;
+    --teal: #06d6a0;
+    --cream: #fff8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fbc2eb 100%);
+    min-height: 100vh;
+    padding: 24px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  header h1 {
+    font-size: 2.6rem;
+    margin: 0;
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 rgba(0,0,0,0.15);
+    letter-spacing: 1px;
+  }
+  header p { color: var(--purple); font-weight: bold; margin: 8px 0 0; }
+  .layout {
+    display: flex;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .panel {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(123, 44, 191, 0.25);
+    flex: 1;
+    min-width: 300px;
+  }
+  .panel h2 { color: var(--purple); margin-top: 0; }
+  label { display: block; margin: 14px 0 4px; font-weight: bold; color: #444; }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e0c3fc;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  input:focus { outline: none; border-color: var(--pink); }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #5a189a;
+    transition: transform 0.1s;
+  }
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: translateY(2px); box-shadow: 0 2px 0 #5a189a; }
+  .cards-area { flex: 1.2; min-width: 320px; }
+  .cards-area > h2 { color: #fff; text-shadow: 2px 2px 0 var(--purple); }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    overflow: hidden;
+    border: 3px solid var(--yellow);
+    animation: pop 0.35s ease;
+  }
+  @keyframes pop {
+    from { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .card-front {
+    background: linear-gradient(120deg, var(--pink), var(--purple));
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .card-inner {
+    position: relative;
+    padding: 28px 24px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,209,102,0.15), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(6,214,160,0.12), transparent 40%),
+      #fffdf8;
+    text-align: center;
+  }
+  .card-inner::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, #e0c3fc 0 6px, transparent 6px 12px);
+  }
+  .card-inner .to { color: var(--pink); font-weight: bold; font-size: 1.1rem; }
+  .card-inner .message { font-size: 1.15rem; line-height: 1.6; margin: 14px 0; color: #333; }
+  .card-inner .from { color: var(--teal); font-weight: bold; }
+  .card-inner .age-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #6d6000;
+    border-radius: 20px;
+    padding: 2px 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .empty-hint { color: #fff; text-align: center; font-size: 1.1rem; text-shadow: 1px 1px 0 var(--purple); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎈 Birthday Card-o-Matic 🎉</h1>
+  <p>Where every birthday gets a little extra silly</p>
+</header>
+
+<div class="layout">
+  <div class="panel">
+    <h2>✍️ Who is this card for?</h2>
+    <form id="cardForm">
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="e.g. Grandma Rose" required>
+
+      <label for="age">Age</label>
+      <input id="age" type="number" min="0" max="200" placeholder="e.g. 72" required>
+
+      <label for="hobby">Hobby</label>
+      <input id="hobby" type="text" placeholder="e.g. knitting, golf, napping" required>
+
+      <button type="submit">🎁 Generate My Card</button>
+    </form>
+  </div>
+
+  <div class="cards-area">
+    <h2>💌 Your Cards</h2>
+    <p class="empty-hint" id="emptyHint">No cards yet — fill in the form and make some magic!</p>
+    <div id="cards"></div>
+  </div>
+</div>
+
+<script>
+  const ageJokes = [
+    (n, a) => `${n} is ${a}, which means they've been around long enough to remember when ${a - 30 < 0 ? 'phones had cords' : 'music came in cartridges'} — and they still turn out fine!`,
+    (n, a) => `Happy ${a}th birthday to ${n}! At ${a}, you're not old, you're basically a fine wine... or a fine masterpiece. Either way: priceless.`,
+    (n, a) => `${n} just hit ${a}! That's ${a} years of wisdom, ${a} years of snacks, and exactly ${a} years too many for some people's comfort. Kidding! Mostly.`,
+    (n, a) => `They say ${a} is the new ${Math.max(18, a - 20)}. So ${n}, consider this your official ${a}th birthday — you look fantastic!`,
+    (n, a) => `${n} is ${a} today! At this age, the secret is knowing where all the bodies (and the good snacks) are buried.`,
+  ];
+  const hobbyJokes = [
+    (n, h) => `Wishing ${n} the best birthday ever — may your ${h} be talented, your cake be huge, and your friends be even better.`,
+    (n, h) => `${n} loves ${h}, which is great, because today the whole internet agrees: ${h} is the best hobby ever invented. Right? Right.`,
+    (n, h) => `Hope your birthday is as awesome as your ${h} skills! ${n}, you make ${h} look easy — the rest of us are still reading the instructions.`,
+    (n, h) => `${n}, they say practice makes perfect at ${h}. Well, happy birthday — consider today practice for your next level of awesome!`,
+    (n, h) => `For ${n}: may your ${h} always bring you joy, your cake bring you calories, and your guests bring you gifts.`,
+  ];
+  const general = [
+    (n, a, h) => `Happy birthday, ${n}! May your day be filled with cake, laughs, and ${a} candles' worth of fire-safety violations.`,
+    (n, a, h) => `${n}, you're ${a} and amazing at ${h}! That's not a birthday, that's a three-time winning combination.`,
+    (n, a, h) => `To ${n}: have a birthday so good, even your ${h} will take a day off to celebrate you!`,
+    (n, a, h) => `Happy birthday ${n}! May all your wishes come true, except the one about being ${a - 1}. Kidding — you look great!`,
+  ];
+  const signs = ['🎂', '🎈', '🎉', '🕯️', '🧁', '🎁', '🥳', '🎊'];
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  function makeMessage(name, age, hobby) {
+    const roll = Math.random();
+    if (roll < 0.35) return pick(ageJokes)(name, age);
+    if (roll < 0.7) return pick(hobbyJokes)(name, hobby);
+    return pick(general)(name, age, hobby);
+  }
+
+  document.getElementById('cardForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const age = parseInt(document.getElementById('age').value, 10);
+    const hobby = document.getElementById('hobby').value.trim();
+    if (!name || isNaN(age) || !hobby) return;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-front">${pick(signs)} Happy Birthday, ${name}! ${pick(signs)}</div>
+      <div class="card-inner">
+        <span class="age-badge">${age} years young!</span>
+        <div class="to">To: ${name}, age ${age}, champion of ${hobby}</div>
+        <p class="message">${makeMessage(name, age, hobby)}</p>
+        <div class="from">— with love, the Birthday Card-o-Matic 🤖💜</div>
+      </div>`;
+    document.getElementById('cards').prepend(card);
+    document.getElementById('emptyHint').style.display = 'none';
+    e.target.reset();
+    document.getElementById('name').focus();
+  });
+</script>
+</body>
+</html>
