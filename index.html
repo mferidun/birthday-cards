@@ -142,6 +142,12 @@
       <label for="hobby">Hobby</label>
       <input id="hobby" type="text" placeholder="e.g. knitting, golf, napping" required>
 
+      <label for="adjective">Adjective</label>
+      <input id="adjective" type="text" placeholder="e.g. sparkly" required>
+
+      <label for="pluralNoun">Plural Noun</label>
+      <input id="pluralNoun" type="text" placeholder="e.g. unicorns" required>
+
       <button type="submit">🎁 Generate My Card</button>
     </form>
   </div>
@@ -168,20 +174,27 @@
     (n, h) => `${n}, they say practice makes perfect at ${h}. Well, happy birthday — consider today practice for your next level of awesome!`,
     (n, h) => `For ${n}: may your ${h} always bring you joy, your cake bring you calories, and your guests bring you gifts.`,
   ];
+  const madlibJokes = [
+    (n, a, h, adj, pn) => `Happy ${a}th birthday, ${n}! Wishing you a ${adj} day piled high with ${pn} and cake.`,
+    (n, a, h, adj, pn) => `${n} just turned ${a}! May your birthday be totally ${adj} and your gift pile overflow with ${pn}.`,
+    (n, a, h, adj, pn) => `To ${n}: may all your ${h} adventures be ${adj}, and may you trip over ${pn} (in a fun way) all day!`,
+    (n, a, h, adj, pn) => `${n} is ${a} today — the ${adj}est year yet! Celebrate with ${pn}, cake, and zero chores.`,
+  ];
   const general = [
-    (n, a, h) => `Happy birthday, ${n}! May your day be filled with cake, laughs, and ${a} candles' worth of fire-safety violations.`,
-    (n, a, h) => `${n}, you're ${a} and amazing at ${h}! That's not a birthday, that's a three-time winning combination.`,
-    (n, a, h) => `To ${n}: have a birthday so good, even your ${h} will take a day off to celebrate you!`,
-    (n, a, h) => `Happy birthday ${n}! May all your wishes come true, except the one about being ${a - 1}. Kidding — you look great!`,
+    (n, a, h, adj, pn) => `Happy birthday, ${n}! May your day be ${adj}, with cake, laughs, and ${a} candles' worth of fire-safety violations.`,
+    (n, a, h, adj, pn) => `${n}, you're ${a}, amazing at ${h}, and totally ${adj}! That's not a birthday, that's a winning combination.`,
+    (n, a, h, adj, pn) => `To ${n}: have a ${adj} birthday so good, even your ${h} will throw in some ${pn} to celebrate you!`,
+    (n, a, h, adj, pn) => `Happy birthday ${n}! May all your wishes come true — ${pn} included. Kidding, you look great for ${a}!`,
   ];
   const signs = ['🎂', '🎈', '🎉', '🕯️', '🧁', '🎁', '🥳', '🎊'];
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-  function makeMessage(name, age, hobby) {
+  function makeMessage(name, age, hobby, adjective, pluralNoun) {
     const roll = Math.random();
-    if (roll < 0.35) return pick(ageJokes)(name, age);
-    if (roll < 0.7) return pick(hobbyJokes)(name, hobby);
-    return pick(general)(name, age, hobby);
+    if (roll < 0.3) return pick(ageJokes)(name, age);
+    if (roll < 0.55) return pick(hobbyJokes)(name, hobby);
+    if (roll < 0.8) return pick(madlibJokes)(name, age, hobby, adjective, pluralNoun);
+    return pick(general)(name, age, hobby, adjective, pluralNoun);
   }
 
   document.getElementById('cardForm').addEventListener('submit', e => {
@@ -189,7 +202,9 @@
     const name = document.getElementById('name').value.trim();
     const age = parseInt(document.getElementById('age').value, 10);
     const hobby = document.getElementById('hobby').value.trim();
-    if (!name || isNaN(age) || !hobby) return;
+    const adjective = document.getElementById('adjective').value.trim();
+    const pluralNoun = document.getElementById('pluralNoun').value.trim();
+    if (!name || isNaN(age) || !hobby || !adjective || !pluralNoun) return;
 
     const card = document.createElement('div');
     card.className = 'card';
@@ -198,7 +213,7 @@
       <div class="card-inner">
         <span class="age-badge">${age} years young!</span>
         <div class="to">To: ${name}, age ${age}, champion of ${hobby}</div>
-        <p class="message">${makeMessage(name, age, hobby)}</p>
+        <p class="message">${makeMessage(name, age, hobby, adjective, pluralNoun)}</p>
         <div class="from">— with love, the Birthday Card-o-Matic 🤖💜</div>
       </div>`;
     document.getElementById('cards').prepend(card);
