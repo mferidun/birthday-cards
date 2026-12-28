@@ -80,6 +80,7 @@
   .cards-area > h2 { color: #fff; text-shadow: 2px 2px 0 var(--purple); }
   .card {
     background: #fff;
+    max-width: 100%;
     border-radius: 12px;
     margin-bottom: 20px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.2);
@@ -100,7 +101,6 @@
     font-weight: bold;
   }
   .card-inner {
-    position: relative;
     padding: 28px 24px;
     background:
       radial-gradient(circle at 20% 20%, rgba(255,209,102,0.15), transparent 40%),
@@ -108,18 +108,9 @@
       #fffdf8;
     text-align: center;
   }
-  .card-inner::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: repeating-linear-gradient(to bottom, #e0c3fc 0 6px, transparent 6px 12px);
-  }
-  .card-inner .to { color: var(--pink); font-weight: bold; font-size: 1.1rem; }
-  .card-inner .message { font-size: 1.15rem; line-height: 1.6; margin: 14px 0; color: #333; }
-  .card-inner .from { color: var(--teal); font-weight: bold; }
+  .card-inner .to { color: var(--pink); font-weight: bold; font-size: 1.1rem; overflow-wrap: break-word; }
+  .card-inner .message { font-size: 1.15rem; line-height: 1.6; margin: 14px 0; color: #333; overflow-wrap: break-word; }
+  .card-inner .from { color: var(--teal); font-weight: bold; overflow-wrap: break-word; }
   .card-inner .age-badge {
     display: inline-block;
     background: var(--yellow);
