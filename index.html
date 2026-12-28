@@ -25,13 +25,23 @@
     margin-bottom: 24px;
   }
   header h1 {
-    font-size: 2.6rem;
+    font-size: 3rem;
     margin: 0;
-    color: #fff;
-    text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 rgba(0,0,0,0.15);
+    font-family: 'Brush Script MT', 'Segoe Script', 'Comic Sans MS', cursive;
+    background: linear-gradient(90deg, var(--purple), var(--pink) 50%, #118ab2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 #fff) drop-shadow(4px 4px 0 rgba(0,0,0,0.12));
     letter-spacing: 1px;
   }
-  header p { color: var(--purple); font-weight: bold; margin: 8px 0 0; }
+  header p {
+    color: var(--purple);
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin: 10px 0 0;
+  }
   .layout {
     display: flex;
     gap: 24px;
@@ -48,7 +58,12 @@
     flex: 1;
     min-width: 300px;
   }
-  .panel h2 { color: var(--purple); margin-top: 0; }
+  .panel h2 {
+    color: var(--purple);
+    margin-top: 0;
+    text-decoration: underline wavy var(--pink) 2px;
+    text-underline-offset: 6px;
+  }
   label { display: block; margin: 14px 0 4px; font-weight: bold; color: #444; }
   input {
     width: 100%;
@@ -82,8 +97,37 @@
     box-shadow: 0 4px 0 #073b4c;
   }
   button.secondary:active { box-shadow: 0 2px 0 #073b4c; }
+  .button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .button-row button {
+    flex: 1;
+    width: auto;
+    margin-top: 0;
+    padding: 14px 8px;
+    font-size: 1rem;
+  }
+  .copy-btn {
+    display: block;
+    width: auto;
+    margin: 16px auto 0;
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    background: linear-gradient(90deg, var(--teal), #118ab2);
+    box-shadow: 0 3px 0 #073b4c;
+  }
+  .copy-btn:active { box-shadow: 0 1px 0 #073b4c; }
   .cards-area { flex: 1.2; min-width: 320px; }
-  .cards-area > h2 { color: #fff; text-shadow: 2px 2px 0 var(--purple); }
+  .cards-area > h2 {
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--purple);
+    font-style: italic;
+    letter-spacing: 1px;
+    text-decoration: underline wavy var(--yellow) 2px;
+    text-underline-offset: 6px;
+  }
   .card {
     background: #fff;
     max-width: 100%;
@@ -132,7 +176,7 @@
 <body>
 <header>
   <h1>🎈 Birthday Card-o-Matic 🎉</h1>
-  <p>Where every birthday gets a little extra silly</p>
+  <p>✦ Where every birthday gets a little extra silly ✦</p>
 </header>
 
 <div class="layout">
@@ -154,13 +198,15 @@
       <label for="pluralNoun">Plural Noun</label>
       <input id="pluralNoun" type="text" placeholder="e.g. unicorns" required>
 
-      <button type="submit">🎁 Generate My Card</button>
-      <button type="button" id="luckyButton" class="secondary">🎲 I'm Feeling Lucky</button>
+      <div class="button-row">
+        <button type="submit">🎁 Generate My Card</button>
+        <button type="button" id="luckyButton" class="secondary">🎲 I'm Feeling Lucky</button>
+      </div>
     </form>
   </div>
 
   <div class="cards-area">
-    <h2>💌 Your Cards</h2>
+    <h2>💌 ✦ Your Cards ✦</h2>
     <p class="empty-hint" id="emptyHint">No cards yet — fill in the form and make some magic!</p>
     <div id="cards"></div>
   </div>
@@ -204,6 +250,28 @@
     return pick(general)(name, age, hobby, adjective, pluralNoun);
   }
 
+  function copyText(text, btn) {
+    const done = () => {
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy Card'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    done();
+  }
+
   const luckyWords = {
     name: ['Waffles McGee', 'Captain Noodle', 'Lady Sprinkles', 'Sir Fizzington', 'Professor Wobble', 'Baron von Pickle'],
     hobby: ['professional napping', 'competitive snacking', 'cloud watching', 'interpretive dance', 'collecting spoons', 'ghost hunting'],
@@ -228,6 +296,7 @@
     const pluralNoun = document.getElementById('pluralNoun').value.trim();
     if (!name || isNaN(age) || !hobby || !adjective || !pluralNoun) return;
 
+    const message = makeMessage(name, age, hobby, adjective, pluralNoun);
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
@@ -235,9 +304,14 @@
       <div class="card-inner">
         <span class="age-badge">${age} years young!</span>
         <div class="to">To: ${name}, age ${age}, champion of ${hobby}</div>
-        <p class="message">${makeMessage(name, age, hobby, adjective, pluralNoun)}</p>
+        <p class="message">${message}</p>
         <div class="from">— with love, the Birthday Card-o-Matic 🤖💜</div>
+        <button type="button" class="copy-btn">📋 Copy Card</button>
       </div>`;
+    card.querySelector('.copy-btn').addEventListener('click', () => {
+      const text = `Happy Birthday, ${name}!\n\nTo: ${name}, age ${age}, champion of ${hobby} (${age} years young!)\n\n${message}\n\n— with love, the Birthday Card-o-Matic 🤖💜`;
+      copyText(text, card.querySelector('.copy-btn'));
+    });
     document.getElementById('cards').prepend(card);
     document.getElementById('emptyHint').style.display = 'none';
     e.target.reset();
