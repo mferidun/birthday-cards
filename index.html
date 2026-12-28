@@ -189,14 +189,14 @@
       <label for="age">Age</label>
       <input id="age" type="number" min="0" max="120" placeholder="e.g. 72" required>
 
-      <label for="hobby">Hobby</label>
-      <input id="hobby" type="text" placeholder="e.g. knitting, golf, napping" required>
+      <label for="hobby">Hobby (optional)</label>
+      <input id="hobby" type="text" placeholder="e.g. knitting, golf, napping">
 
-      <label for="adjective">Adjective</label>
-      <input id="adjective" type="text" placeholder="e.g. sparkly" required>
+      <label for="adjective">Adjective (optional)</label>
+      <input id="adjective" type="text" placeholder="e.g. sparkly">
 
-      <label for="pluralNoun">Plural Noun</label>
-      <input id="pluralNoun" type="text" placeholder="e.g. unicorns" required>
+      <label for="pluralNoun">Plural Noun (optional)</label>
+      <input id="pluralNoun" type="text" placeholder="e.g. unicorns">
 
       <div class="button-row">
         <button type="submit">🎁 Generate My Card</button>
@@ -243,11 +243,17 @@
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
   function makeMessage(name, age, hobby, adjective, pluralNoun) {
-    const roll = Math.random();
-    if (roll < 0.3) return pick(ageJokes)(name, age);
-    if (roll < 0.55) return pick(hobbyJokes)(name, hobby);
-    if (roll < 0.8) return pick(madlibJokes)(name, age, hobby, adjective, pluralNoun);
-    return pick(general)(name, age, hobby, adjective, pluralNoun);
+    const hasHobby = Boolean(hobby);
+    hobby = hobby || 'celebrating';
+    adjective = adjective || 'wonderful';
+    pluralNoun = pluralNoun || 'balloons';
+    const generators = [
+      () => pick(ageJokes)(name, age),
+      () => pick(madlibJokes)(name, age, hobby, adjective, pluralNoun),
+      () => pick(general)(name, age, hobby, adjective, pluralNoun),
+    ];
+    if (hasHobby) generators.push(() => pick(hobbyJokes)(name, hobby));
+    return pick(generators)();
   }
 
   function copyText(text, btn) {
@@ -294,7 +300,13 @@
     const hobby = document.getElementById('hobby').value.trim();
     const adjective = document.getElementById('adjective').value.trim();
     const pluralNoun = document.getElementById('pluralNoun').value.trim();
-    if (!name || isNaN(age) || !hobby || !adjective || !pluralNoun) return;
+    if (!name || isNaN(age)) return;
+
+    let toLine = `To: ${name}, age ${age}`;
+    if (hobby && adjective) toLine += `, ${adjective} champion of ${hobby}`;
+    else if (hobby) toLine += `, champion of ${hobby}`;
+    else if (adjective) toLine += `, ${adjective}`;
+    if (pluralNoun) toLine += `, lover of ${pluralNoun}`;
 
     const message = makeMessage(name, age, hobby, adjective, pluralNoun);
     const card = document.createElement('div');
@@ -303,13 +315,13 @@
       <div class="card-front">${pick(signs)} Happy Birthday, ${name}! ${pick(signs)}</div>
       <div class="card-inner">
         <span class="age-badge">${age} years young!</span>
-        <div class="to">To: ${name}, age ${age}, ${adjective} champion of ${hobby}, lover of ${pluralNoun}</div>
+        <div class="to">${toLine}</div>
         <p class="message">${message}</p>
         <div class="from">— with love, the Birthday Card-o-Matic 🤖💜</div>
         <button type="button" class="copy-btn">📋 Copy Card</button>
       </div>`;
     card.querySelector('.copy-btn').addEventListener('click', () => {
-      const text = `Happy Birthday, ${name}!\n\nTo: ${name}, age ${age}, ${adjective} champion of ${hobby}, lover of ${pluralNoun} (${age} years young!)\n\n${message}\n\n— with love, the Birthday Card-o-Matic 🤖💜`;
+      const text = `Happy Birthday, ${name}!\n\n${toLine} (${age} years young!)\n\n${message}\n\n— with love, the Birthday Card-o-Matic 🤖💜`;
       copyText(text, card.querySelector('.copy-btn'));
     });
     document.getElementById('cards').prepend(card);
